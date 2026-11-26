@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL practice</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header><nav>
+  <a href="/">Home</a><a href="/books">Books (querystring)</a><a href="/add">Add a book (form)</a><a href="/sql.html">SQL practice</a>
+</nav></header>
+<main>
+  <h1>SQL practice</h1>
+  <p>The table is called <code>books</code> with columns:
+     <code>id, title, author, genre, year, pages</code>. Everything runs in your browser.
+     Reloading the page resets your changes (and loads any books added through the form).</p>
+
+  <h2>Write your SQL</h2>
+  <textarea id="sql" spellcheck="false">SELECT * FROM books;</textarea>
+  <p><button id="run">Run (Ctrl+Enter)</button> <span id="status"></span></p>
+  <div id="result" class="table-wrap"></div>
+
+  <h2>Exercises</h2>
+  <div id="exercises"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+<script src="/practice.js"></script>
+</body></html>
