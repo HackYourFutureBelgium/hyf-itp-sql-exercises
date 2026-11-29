@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header>
+  <nav>
+    <a href="/index.html">Webshop</a>
+    <a href="/recommend.html">Recommendations</a>
+    <a href="/cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="/checkout.html">Checkout</a>
+    <a href="http://localhost:3000/index.html">&larr; Back to the lesson site</a>
+  </nav>
+  <p class="hello" id="hello"></p>
+</header>
+<main>
+  <h1>Recommendations</h1>
+  <p class="box"><strong>About this page:</strong> this is a plain HTML file (<code>shop/recommend.html</code>).
+     Two random books are chosen by <strong>your functions in <code>js/recommendations.js</code></strong>.
+     Drawing the page is done by <code>js/internals/</code> (learn that later).</p>
+  <p id="message" aria-live="polite"></p>
+  <div id="recommended"></div>
+  <p><button id="again">Recommend 2 other books</button></p>
+  <p id="positions"></p>
+</main>
+<script src="/js/site.js"></script>
+<script src="/js/calculations.js"></script>
+<script src="/js/recommendations.js"></script>
+<script src="/js/internals/cart.js"></script>
+<script src="/js/internals/recommend.js"></script>
+</body></html>
