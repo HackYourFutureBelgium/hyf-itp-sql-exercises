@@ -70,13 +70,19 @@ Press **Run** (or Ctrl + Enter).
 ## 4. Webshop (port 3001)
 
 1. **Webshop** page: add books to your cart.
-2. **Cart** page: choose exactly **2 discounts**.
-3. **Checkout** page: see the price calculated step by step.
+2. **Recommendations** page: 2 random books, chosen by your code. Click the button to get 2 other books.
+3. **Cart** page: choose exactly **2 discounts**.
+4. **Checkout** page: see the price calculated step by step.
 
-**Your file is `shop/js/calculations.js`.** It has variables and functions. Try this:
+**Your files are in `shop/js/`:**
+
+- `calculations.js`: the prices and discounts
+- `recommendations.js`: choosing 2 random books
 
 - Change a percentage, save the file, reload the shop, and look at the checkout.
 - Press **F12**, open **Console**, and type `applyDiscount(100, 10)`.
+- Or test in the terminal: type `node`, then `.load shop/js/calculations.js`, then `applyDiscount(100, 10)`. Type `.exit` to stop.
+- Run `randomIndex(15)` a few times. You get a different number each time!
 
 You do not need to read the files in `shop/js/internals/`. You will learn those later.
 
@@ -103,5 +109,5 @@ You do not need to read the files in `shop/js/internals/`. You will learn those 
 
 - `data/books.seed.json` is the original dataset (now with prices). `data/books.json` is each student's own copy, created on first run and ignored by git. Books without a `price` cost `DEFAULT_PRICE` (in `shop/js/internals/cart.js`).
 - **Lesson site** (`server.js`, `public/`): every page is a static HTML file; students can use View Source (Ctrl+U). Small scripts in `public/js/` fill in the dynamic parts, one per page, and each page has an "About this page" box. SQL exercises are in `public/js/practice.js` (answers are checked by comparing result rows). The server only serves files, `/api/books`, and `POST /add`.
-- **Webshop** (`shop-server.js`, `shop/`): reads the same `data/books.json`. `shop/js/calculations.js` is the only student-facing file: variables, functions, reuse and percentages, with no conditionals, loops, DOM or localStorage. Everything in `shop/js/internals/` is plumbing (cart in localStorage, one JS file per page) and may use all of those.
+- **Webshop** (`shop-server.js`, `shop/`): reads the same `data/books.json`. `shop/js/calculations.js` (prices, percentages) and `shop/js/recommendations.js` (random: `Math.random`, `Math.floor`, `%`) are the only student-facing files: variables and functions, with no conditionals, loops, DOM or localStorage. Everything in `shop/js/internals/` is plumbing (cart in localStorage, one JS file per page) and may use all of those.
 - No npm packages are used. Ports can be changed with the `PORT` and `SHOP_PORT` environment variables, but the menu links assume 3000 and 3001.
