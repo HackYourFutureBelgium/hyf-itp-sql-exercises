@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/books.html">Books (querystring)</a>
+    <a href="/add.html">Add a book (form)</a>
+    <a href="/sql.html">SQL practice</a>
+  </nav>
+  <p class="hello" id="hello"></p>
+</header>
+<main>
+  <h1 id="title">All books</h1>
+  <p class="box"><strong>About this page:</strong> this is a plain HTML file (<code>public/books.html</code>).
+     The same file is used for every genre! <code>js/books.js</code> reads the querystring,
+     asks the server for the books (<a href="/api/books">/api/books</a>) and builds the table.</p>
+
+  <p class="box">Current URL: <code id="current-url"></code><br>
+     Querystring: <code id="current-qs"></code></p>
+  <p>Pick a genre: <span id="genre-links"></span> | <a href="/books.html">all</a></p>
+  <p>Try editing the URL yourself: <code>books.html?genre=Sci-Fi</code></p>
+  <p id="cookie-note"></p>
+
+  <div id="books"></div>
+</main>
+
+<script src="/js/site.js"></script>
+<script src="/js/books.js"></script>
+</body></html>

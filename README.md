@@ -82,5 +82,7 @@ and start the website again with `npm start`.
 
 - `data/books.seed.json` is the original dataset. Edit it to change the starting books.
 - `data/books.json` is each student's personal copy. It is created on first run and ignored by git.
-- Exercises are in `public/practice.js` (a text and a solution query each; answers are checked by comparing result rows, not SQL text).
-- Pages that show cookies and handle the form are built in `server.js`. No npm packages are used.
+- Exercises are in `public/js/practice.js` (a text and a solution query each; answers are checked by comparing result rows, not SQL text).
+- Every page is a static HTML file in `public/` (`index.html`, `books.html`, `add.html`, `saved.html`, `sql.html`, `404.html`). Students can open each one in the editor or with View Source (Ctrl+U) and see exactly what the browser gets.
+- The dynamic parts are small, readable scripts: `js/site.js` (cookie helpers + greeting) and one JS file per page (`js/index.js`, `js/books.js`, `js/add.js`, `js/saved.js`, plus `js/practice.js` for `sql.html`). Each page has an "About this page" box saying what is static and what is filled in by script.
+- `server.js` only serves files, returns the books as JSON (`/api/books`), and handles the form `POST /add` (it saves the book, sets cookies and redirects to `saved.html`). No npm packages are used.

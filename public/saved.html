@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved!</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/books.html">Books (querystring)</a>
+    <a href="/add.html">Add a book (form)</a>
+    <a href="/sql.html">SQL practice</a>
+  </nav>
+  <p class="hello" id="hello"></p>
+</header>
+<main>
+  <h1>Saved</h1>
+  <p class="box"><strong>About this page:</strong> this is a plain HTML file (<code>public/saved.html</code>).
+     After you pressed <em>Save book</em>, the server stored the book and sent you here
+     (a <em>redirect</em>). It also left a short-lived cookie called <code>last_saved</code>
+     with what it received, and <code>js/saved.js</code> reads that cookie.</p>
+
+  <div id="result"></div>
+
+  <p><a href="/sql.html">Go to the SQL practice</a> and run <code>SELECT * FROM books</code> to find it,
+     or <a href="/add.html">add another</a>.</p>
+</main>
+
+<script src="/js/site.js"></script>
+<script src="/js/saved.js"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/books.html">Books (querystring)</a>
+    <a href="/add.html">Add a book (form)</a>
+    <a href="/sql.html">SQL practice</a>
+  </nav>
+  <p class="hello" id="hello"></p>
+</header>
+<main>
+  <h1>Lesson: SQL + how pages talk to each other</h1>
+  <p class="box"><strong>About this page:</strong> this is a plain HTML file (<code>public/index.html</code>).
+     Press <kbd>Ctrl+U</kbd> to view its source &mdash; it is exactly what you see in the editor.
+     Only the <em>Your cookies right now</em> section is filled in by <code>js/index.js</code>.</p>
+
+  <ol>
+    <li><a href="/sql.html"><strong>SQL practice</strong></a> &ndash; write SQL in your browser to filter the books.</li>
+    <li><a href="/books.html"><strong>Querystring</strong></a> &ndash; the page changes based on the part of the URL after the <code>?</code>.</li>
+    <li><a href="/add.html"><strong>Form &amp; payload</strong></a> &ndash; send a new book to the server, which saves it to the same dataset.</li>
+    <li><strong>Cookies</strong> &ndash; the browser remembers small things about you (see the greeting above and below).</li>
+  </ol>
+
+  <h2>Your cookies right now</h2>
+  <div id="last-genre"></div>
+  <p>Raw cookies the browser has for this site:</p>
+  <pre id="raw-cookies"></pre>
+  <p>Tip: open DevTools &rarr; Application &rarr; Cookies to see them (and delete them!).</p>
+</main>
+
+<script src="/js/site.js"></script>
+<script src="/js/index.js"></script>
+</body></html>

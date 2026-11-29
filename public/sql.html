@@ -5,10 +5,12 @@
 <link rel="stylesheet" href="/style.css">
 </head><body>
 <header><nav>
-  <a href="/">Home</a><a href="/books">Books (querystring)</a><a href="/add">Add a book (form)</a><a href="/sql.html">SQL practice</a>
-</nav></header>
+  <a href="/index.html">Home</a><a href="/books.html">Books (querystring)</a><a href="/add.html">Add a book (form)</a><a href="/sql.html">SQL practice</a>
+</nav><p class="hello" id="hello"></p></header>
 <main>
   <h1>SQL practice</h1>
+  <p class="box"><strong>About this page:</strong> this is a plain HTML file (<code>public/sql.html</code>).
+     The exercises and the SQL engine are added by <code>js/practice.js</code> (and the sql.js library).</p>
   <p>The table is called <code>books</code> with columns:
      <code>id, title, author, genre, year, pages</code>. Everything runs in your browser.
      Reloading the page resets your changes (and loads any books added through the form).</p>
@@ -21,6 +23,7 @@
   <h2>Exercises</h2>
   <div id="exercises"></div>
 </main>
+<script src="/js/site.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
-<script src="/practice.js"></script>
+<script src="/js/practice.js"></script>
 </body></html>
