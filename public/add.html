@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a book</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header>
+  <nav>
+    <a href="/index.html">Home</a>
+    <a href="/books.html">Books (querystring)</a>
+    <a href="/add.html">Add a book (form)</a>
+    <a href="/sql.html">SQL practice</a>
+  </nav>
+  <p class="hello" id="hello"></p>
+</header>
+<main>
+  <h1>Add a book</h1>
+  <p class="box"><strong>About this page:</strong> this is a plain HTML file (<code>public/add.html</code>).
+     The form below is ordinary HTML. The only script on the page (<code>js/add.js</code>) pre-fills your name from the cookie.</p>
+
+  <p>This form sends a <strong>POST</strong> request. The data travels in the request <em>body</em> (the payload), not in the URL.
+     Open DevTools &rarr; Network to see it.</p>
+
+  <form method="post" action="/add">
+    <label>Your name (saved in a cookie)
+      <input name="student" id="student" required></label>
+    <label>Title <input name="title" required></label>
+    <label>Author <input name="author" required></label>
+    <label>Genre
+      <select name="genre">
+        <option>Fantasy</option><option>Sci-Fi</option><option>Mystery</option>
+        <option>Romance</option><option>History</option>
+      </select></label>
+    <label>Year <input name="year" type="number" min="0" max="2100" required></label>
+    <label>Pages <input name="pages" type="number" min="1" required></label>
+    <button>Save book</button>
+  </form>
+  <p>Notice: the name field is already filled in if you have a cookie.</p>
+</main>
+
+<script src="/js/site.js"></script>
+<script src="/js/add.js"></script>
+</body></html>
