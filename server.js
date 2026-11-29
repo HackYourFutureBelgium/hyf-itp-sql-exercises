@@ -72,14 +72,15 @@ const server = http.createServer(async (req, res) => {
       const data = Object.fromEntries(new URLSearchParams(raw));
       const year = parseInt(data.year, 10);
       const pages = parseInt(data.pages, 10);
-      if (!data.title || !data.author || !data.genre || Number.isNaN(year) || Number.isNaN(pages)) {
+      const price = parseFloat(data.price);
+      if (!data.title || !data.author || !data.genre || Number.isNaN(year) || Number.isNaN(pages) || Number.isNaN(price)) {
         res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
         return res.end('Missing data. Go back and fill in every field.');
       }
       const books = readBooks();
       const book = {
         id: books.reduce((m, b) => Math.max(m, b.id), 0) + 1,
-        title: data.title.trim(), author: data.author.trim(), genre: data.genre.trim(), year, pages,
+        title: data.title.trim(), author: data.author.trim(), genre: data.genre.trim(), year, pages, price,
       };
       books.push(book);
       writeBooks(books);

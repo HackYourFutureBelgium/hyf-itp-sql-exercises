@@ -1,88 +1,107 @@
 # SQL and Web Basics Practice
 
-A small website you run on your own computer. You will practice SQL, and see how information moves between web pages.
+Two small websites that run on your own computer:
 
-## 1. Before you start (only once)
+| Site | Address | What you do |
+|---|---|---|
+| **Lesson site** | http://localhost:3000 | Practice SQL and see how web pages talk to each other |
+| **Webshop** | http://localhost:3001 | Buy books and calculate prices with your own JavaScript |
 
-Install **Node.js** from https://nodejs.org (choose the "LTS" button and click Next until it is done).
+## 1. Install (only once)
 
-To check it worked, open a terminal and type:
+Install **Node.js** from https://nodejs.org (click the **LTS** button, then Next, Next, Next...).
+
+Check that it worked. Open a terminal and type:
 
 ```
 node --version
 ```
 
-If you see a number (like `v22.1.0`), you are ready.
+If you see a number like `v22.1.0`, you are ready.
 
-## 2. Start the website
+## 2. Start the websites
 
-1. Open a terminal **in this project folder**.
-   (In VS Code: menu **Terminal → New Terminal**.)
-2. Type this and press Enter:
+Open a terminal **in this project folder**. (In VS Code: menu **Terminal → New Terminal**.)
+
+**Lesson site**
 
 ```
 npm start
 ```
 
-3. You will see: `Open http://localhost:3000`
-4. Open your browser and go to **http://localhost:3000**
+You will see `Open http://localhost:3000`. Open that address in your browser.
 
-Leave the terminal open while you work. To stop the website, click the terminal and press **Ctrl + C**.
+**Webshop** (a second site, so you need a second terminal)
 
-## 3. What is on the website
+1. Keep the first terminal open.
+2. Open a **new** terminal (in VS Code: click the **+** next to the terminal).
+3. Type:
+
+```
+npm run shop
+```
+
+You will see `Webshop: http://localhost:3001`. Open that address in your browser.
+
+> Only want one of them? That is fine. Start just the one you need.
+> But the webshop sells the books of the lesson site, so books you add there also appear in the shop.
+
+**To stop a site:** click its terminal and press **Ctrl + C**.
+
+## 3. Lesson site (port 3000)
 
 Use the menu at the top of every page.
 
 | Page | What you do there |
 |---|---|
-| **SQL practice** | Write SQL to search a table of books. There are 6 exercises. Click "Check answer" to see if you are right. |
-| **Books (querystring)** | Click a genre and look at the address bar. The text after `?` changes what the page shows. |
-| **Add a book (form)** | Fill in the form to add your own book. After saving, go to **SQL practice** and find your book with `SELECT * FROM books`. |
+| **SQL practice** | Write SQL to search a table of books. Click "Check answer" to see if you are right. |
+| **Books (querystring)** | Click a genre and look at the address bar. The text after `?` changes the page. |
+| **Add a book (form)** | Add your own book (with a price). Then find it in **SQL practice**. |
 | **Home** | Shows what the website remembers about you (your cookies). |
 
-### The table you search with SQL
-
-The table is called `books`. It has these columns:
-
-`id`, `title`, `author`, `genre`, `year`, `pages`
-
-Example to try:
+The SQL table is called `books`, with the columns `id`, `title`, `author`, `genre`, `year`, `pages`. Try:
 
 ```sql
 SELECT * FROM books WHERE genre = 'Fantasy';
 ```
 
-Press the **Run** button (or Ctrl + Enter) to see the result.
+Press **Run** (or Ctrl + Enter).
 
-## 4. Good to know
+## 4. Webshop (port 3001)
 
-- **Your own copy:** the books you add are saved only on your computer.
-- **Mistakes are safe:** if you run something like `DROP TABLE books` on the SQL page, just reload the page and everything is back.
-- **Internet needed:** the SQL page downloads a small tool (sql.js) from the internet, so you must be online.
-- **Start over:** to remove the books you added and go back to the original list, stop the website (Ctrl + C), then run:
+1. **Webshop** page: add books to your cart.
+2. **Cart** page: choose exactly **2 discounts**.
+3. **Checkout** page: see the price calculated step by step.
 
-```
-npm run reset
-```
+**Your file is `shop/js/calculations.js`.** It has variables and functions. Try this:
 
-and start the website again with `npm start`.
+- Change a percentage, save the file, reload the shop, and look at the checkout.
+- Press **F12**, open **Console**, and type `applyDiscount(100, 10)`.
 
-## 5. Something not working?
+You do not need to read the files in `shop/js/internals/`. You will learn those later.
+
+## 5. Good to know
+
+- The books you add are saved only on **your** computer.
+- Mistakes are safe: if you run `DROP TABLE books` on the SQL page, reload the page and the books are back.
+- The SQL page needs internet (it downloads a small tool called sql.js).
+- **Start over** (removes the books you added): stop the sites with Ctrl + C, then run `npm run reset`, and start the sites again.
+
+## 6. Something not working?
 
 | Problem | Try this |
 |---|---|
-| `npm` or `node` is "not recognized" | Close and reopen the terminal. If it still fails, install Node.js again. |
-| `Port 3000 is already in use` | The website is already running in another terminal. Close that one first. |
-| SQL page says "Could not start" | Check your internet connection and reload the page. |
-| Page does not load at all | Check that the terminal is still open and shows `Open http://localhost:3000`. |
+| `npm` or `node` is "not recognized" | Close and reopen the terminal. Still failing? Install Node.js again. |
+| `Port 3000` (or `3001`) `is already in use` | That site is already running in another terminal. Close that terminal first. |
+| SQL page says "Could not start" | Check your internet and reload the page. |
+| Page does not load | Check that the terminal is still open and shows the address. |
+| Webshop menu link to the lesson site does not work | Start the lesson site too (`npm start`). |
 
 ---
 
 ### For the teacher
 
-- `data/books.seed.json` is the original dataset. Edit it to change the starting books.
-- `data/books.json` is each student's personal copy. It is created on first run and ignored by git.
-- Exercises are in `public/js/practice.js` (a text and a solution query each; answers are checked by comparing result rows, not SQL text).
-- Every page is a static HTML file in `public/` (`index.html`, `books.html`, `add.html`, `saved.html`, `sql.html`, `404.html`). Students can open each one in the editor or with View Source (Ctrl+U) and see exactly what the browser gets.
-- The dynamic parts are small, readable scripts: `js/site.js` (cookie helpers + greeting) and one JS file per page (`js/index.js`, `js/books.js`, `js/add.js`, `js/saved.js`, plus `js/practice.js` for `sql.html`). Each page has an "About this page" box saying what is static and what is filled in by script.
-- `server.js` only serves files, returns the books as JSON (`/api/books`), and handles the form `POST /add` (it saves the book, sets cookies and redirects to `saved.html`). No npm packages are used.
+- `data/books.seed.json` is the original dataset (now with prices). `data/books.json` is each student's own copy, created on first run and ignored by git. Books without a `price` cost `DEFAULT_PRICE` (in `shop/js/internals/cart.js`).
+- **Lesson site** (`server.js`, `public/`): every page is a static HTML file; students can use View Source (Ctrl+U). Small scripts in `public/js/` fill in the dynamic parts, one per page, and each page has an "About this page" box. SQL exercises are in `public/js/practice.js` (answers are checked by comparing result rows). The server only serves files, `/api/books`, and `POST /add`.
+- **Webshop** (`shop-server.js`, `shop/`): reads the same `data/books.json`. `shop/js/calculations.js` is the only student-facing file: variables, functions, reuse and percentages, with no conditionals, loops, DOM or localStorage. Everything in `shop/js/internals/` is plumbing (cart in localStorage, one JS file per page) and may use all of those.
+- No npm packages are used. Ports can be changed with the `PORT` and `SHOP_PORT` environment variables, but the menu links assume 3000 and 3001.
