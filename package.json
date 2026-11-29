@@ -2,5 +2,5 @@
   "name": "hyf-sql-exercise",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "start": "node server.js", "reset": "node -e \"require('fs').rmSync('data/books.json',{force:true});console.log('Dataset reset')\"" }
+  "scripts": { "start": "node server.js", "shop": "node shop-server.js", "reset": "node -e \"require('fs').rmSync('data/books.json',{force:true});console.log('Dataset reset')\"" }
 }

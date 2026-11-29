@@ -9,7 +9,7 @@
     <a href="/index.html">Home</a>
     <a href="/books.html">Books (querystring)</a>
     <a href="/add.html">Add a book (form)</a>
-    <a href="/sql.html">SQL practice</a>
+    <a href="/sql.html">SQL practice</a><a href="http://localhost:3001/">Webshop (port 3001)</a>
   </nav>
   <p class="hello" id="hello"></p>
 </header>
@@ -33,6 +33,7 @@
       </select></label>
     <label>Year <input name="year" type="number" min="0" max="2100" required></label>
     <label>Pages <input name="pages" type="number" min="1" required></label>
+    <label>Price (EUR) <input name="price" type="number" min="0" step="0.01" required></label>
     <button>Save book</button>
   </form>
   <p>Notice: the name field is already filled in if you have a cookie.</p>
